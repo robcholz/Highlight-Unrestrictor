@@ -1,3 +1,5 @@
 {
-	"key.spectatorOutlines": "Highlight Players"
+  "key.spectatorOutlines": "Highlight Players",
+  "screen.highlightunrestrictor.title": "Highlight Unrestrictor Settings",
+  "option.highlightunrestrictor.ignore_matching_colors": "Hide players with your color: %s"
 }
