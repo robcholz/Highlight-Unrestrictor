@@ -1,17 +1,16 @@
 package io.github.haykam821.highlightunrestrictor.config;
 
 import io.github.haykam821.highlightunrestrictor.HighlightUnrestrictorConfig;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.ButtonWidget.Builder;
-import net.minecraft.screen.ScreenTexts;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 
 public class HighlightUnrestrictorConfigScreen extends Screen {
     private final Screen parent;
 
     public HighlightUnrestrictorConfigScreen(Screen parent) {
-        super(Text.translatable("screen.highlightunrestrictor.title"));
+        super(Component.translatable("screen.highlightunrestrictor.title"));
         this.parent = parent;
     }
 
@@ -21,29 +20,29 @@ public class HighlightUnrestrictorConfigScreen extends Screen {
         int x = (this.width - buttonWidth) / 2;
         int y = this.height / 4;
 
-        Builder toggleBuilder = ButtonWidget.builder(this.getToggleText(), button -> {
+        Button.Builder toggleBuilder = Button.builder(this.getToggleText(), button -> {
             HighlightUnrestrictorConfig config = HighlightUnrestrictorConfig.get();
             config.setIgnoreMatchingColors(!config.ignoresMatchingColors());
             HighlightUnrestrictorConfig.save();
             button.setMessage(this.getToggleText());
         });
-        this.addDrawableChild(toggleBuilder.dimensions(x, y, buttonWidth, 20).build());
+        this.addRenderableWidget(toggleBuilder.bounds(x, y, buttonWidth, 20).build());
 
-        this.addDrawableChild(ButtonWidget.builder(ScreenTexts.DONE, button -> this.close())
-                .dimensions(x, y + 24, buttonWidth, 20)
+        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
+                .bounds(x, y + 24, buttonWidth, 20)
                 .build());
     }
 
-    private Text getToggleText() {
+    private Component getToggleText() {
         boolean enabled = HighlightUnrestrictorConfig.get().ignoresMatchingColors();
-        return Text.translatable(
+        return Component.translatable(
                 "option.highlightunrestrictor.ignore_matching_colors",
-                enabled ? ScreenTexts.ON : ScreenTexts.OFF
+                enabled ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF
         );
     }
 
     @Override
-    public void close() {
-        this.client.setScreen(this.parent);
+    public void onClose() {
+        this.minecraft.gui.setScreen(this.parent);
     }
 }
